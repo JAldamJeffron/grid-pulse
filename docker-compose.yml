@@ -1,10 +1,12 @@
 version: '3.8'
 
 services:
+  # Frontend - React + Vite
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      target: development
     ports:
       - "5173:5173"
     volumes:
@@ -13,37 +15,72 @@ services:
     environment:
       - CHOKIDAR_USEPOLLING=true
       - VITE_HOST=0.0.0.0
+      - VITE_API_URL=http://backend:8000/api/v1
+    depends_on:
+      - backend
+    networks:
+      - gridpulse-network
 
+  # Backend - FastAPI
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
+      target: development
     ports:
       - "8000:8000"
     volumes:
       - ./backend:/app
     environment:
-      - DATABASE_URL=postgresql://user:password@db:5432/gridpulse
+      - DATABASE_URL=sqlite:///./gridpulse.db
       - REDIS_URL=redis://redis:6379/0
+      - CORS_ORIGINS=http://localhost:5173,http://frontend:5173
+      - PYTHONUNBUFFERED=1
     depends_on:
-      - db
       - redis
+    networks:
+      - gridpulse-network
 
+  # Redis - Caching & Background Jobs
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - gridpulse-network
+
+  # Database - SQLite (development) / PostgreSQL (production)
   db:
-    image: postgres:15
+    image: postgres:15-alpine
     environment:
-      POSTGRES_USER: user
-      POSTGRES_PASSWORD: password
+      POSTGRES_USER: gridpulse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gridpulse}
       POSTGRES_DB: gridpulse
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-
-  redis:
-    image: redis:7
-    ports:
-      - "6379:6379"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gridpulse -d gridpulse"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - gridpulse-network
+    profiles:
+      - production
 
 volumes:
   postgres_data:
+  redis_data:
+
+networks:
+  gridpulse-network:
+    driver: bridge

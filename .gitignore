@@ -1,0 +1,198 @@
+# ==========================================
+# GridPulse - Comprehensive .gitignore
+# ==========================================
+
+# --- Dependencies ---
+node_modules/
+.pnp
+.pnp.js
+vendor/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Build Outputs ---
+dist/
+build/
+*.egg-info/
+*.wheel
+*.dist-info/
+target/
+*.jar
+*.war
+*.ear
+
+# --- Environment & Config ---
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+*.env
+!*.env.example
+!*.env.sample
+
+# --- IDE & Editor ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+*.vscode/
+*.cursor/
+*.code-workspace
+
+# --- OS Specific ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# --- Logs ---
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+uvicorn.log
+gunicorn.log
+
+# --- Testing & Coverage ---
+coverage/
+.nyc_output/
+.coverage
+.coverage.*
+htmlcov/
+pytest-cache/
+.tox/
+.mypy_cache/
+.pyre/
+.hypothesis/
+
+# --- Database ---
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+gridpulse.db*
+*.sql
+*.dump
+
+# --- Docker ---
+docker-compose.override.yml
+.docker/
+docker-compose.local.yml
+*.dockerfile.local
+
+# --- CI/CD ---
+.github/workflows/*.local.yml
+.gitlab-ci.local.yml
+.circleci/config.local.yml
+.azure/pipelines.local.yml
+.bitbucket-pipelines.local.yml
+
+# --- Cache & Temp ---
+.cache/
+.eslintcache
+.stylelintcache
+.turbo/
+.vercel
+.netlify
+*.tsbuildinfo
+next-env.d.ts
+
+# --- Misc ---
+*.pem
+*.key
+*.crt
+*.cert
+secrets/
+*.kubeconfig
+*.p12
+*.pfx
+
+# --- Documentation ---
+*.md.bak
+*.md.tmp
+docs/_build/
+site/
+
+# --- Language Specific ---
+
+## Python
+.pytest_cache/
+.venv/
+venv/
+ENV/
+env/
+*.egg
+*.whl
+pip-wheel-metadata/
+virtualenv/
+Pipfile.lock
+poetry.lock
+pdm.lock
+requirements*.txt
+!requirements.txt
+
+## Node/JavaScript/TypeScript
+*.tsbuildinfo
+.eslintcache
+npm-debug.log*
+.yarn-integrity
+.yarn/
+.cache/
+.webpack/
+.watchman/
+node_repl_history
+output.tmp
+.DUMP
+
+# --- Project Specific ---
+backend/.venv*/
+backend/venv*/
+frontend/dist*
+backend/*.db
+backend/*.sqlite*
+*.local.yml
+*.local.yaml
+secrets/**
+.kube/
+.kubectl/
+.secrets/
+
+# --- Large Files ---
+*.tar.gz
+*.zip
+*.rar
+*.7z
+*.iso
+*.dmg
+*.pkg
+*.msi
+*.exe
+*.bin
+
+# --- Supabase / Firebase ---
+.firebase/
+.supabase/
+.netlify/
+
+# ==========================================
+# END .gitignore
+# ==========================================
