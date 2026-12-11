@@ -131,3 +131,22 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
 *Built with ❤️ for Makethon 3.0*
+## Troubleshooting Guide
+
+### Frontend Setup
+- Ensure Node.js and npm are installed.
+- Run `npm install` inside the frontend directory.
+- Check the terminal for startup errors.
+
+### Backend Setup
+- Ensure the backend server is running.
+- Verify the API URL and port configured in the frontend.
+- Review backend logs for error messages.
+
+### Docker Setup
+- Ensure Docker Desktop is running.
+- Check the Docker Compose configuration.
+- Use `docker compose logs` to inspect service errors.
+
+### Reporting Problems
+When requesting help, include the error message, steps to reproduce the issue, and relevant logs.
