@@ -148,6 +148,3 @@ Distributed under the MIT License. See `LICENSE` for more information.
 - Ensure Docker Desktop is running.
 - Check the Docker Compose configuration.
 - Use `docker compose logs` to inspect service errors.
-
-### Reporting Problems
-When requesting help, include the error message, steps to reproduce the issue, and relevant logs.
