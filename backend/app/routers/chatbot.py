@@ -4,7 +4,7 @@ from app.models.database import get_db
 from app.models.database_models import HistoricalData
 from typing import Dict, Any
 
-router = APIRouter(prefix="/chatbot", tags=["chatbot"])
+router = APIRouter(tags=["chatbot"])
 
 @router.post("/query")
 def mock_ai_chat_query(query: Dict[str, str], db: Session = Depends(get_db)):
