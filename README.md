@@ -43,7 +43,7 @@ Silent background engine that watches external macro-factors to automatically in
 * FastAPI (Python) - Fast, asynchronous Delay Engine
 * PostgreSQL 15 - Relational database for persistent project data
 * Redis 7 - In-memory data store for supporting backend operations
-
+  
 **Infrastructure & Deployment:**
 * Docker & Docker Compose (Full-stack containerization)
 * Netlify (Frontend Deployment)
@@ -148,6 +148,3 @@ Distributed under the MIT License. See `LICENSE` for more information.
 - Ensure Docker Desktop is running.
 - Check the Docker Compose configuration.
 - Use `docker compose logs` to inspect service errors.
-
-### Reporting Problems
-When requesting help, include the error message, steps to reproduce the issue, and relevant logs.
