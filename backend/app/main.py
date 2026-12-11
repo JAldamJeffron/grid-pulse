@@ -7,8 +7,14 @@ from app.routers import projects, predictor, chatbot, simulator
 app = FastAPI(title="GridPulse API")
 
 # Setup CORS
-allowed_origins = os.getenv("CORS_ORIGINS", "*").split(",")
-
+allowed_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,https://gridpulse-webapp.netlify.app"
+    ).split(",")
+    if origin.strip()
+]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
