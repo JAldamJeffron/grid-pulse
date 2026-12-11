@@ -103,7 +103,29 @@ npm run dev
 ```
 
 ---
+## Troubleshooting Guide
 
+### 1. Frontend Does Not Start
+- Check that Node.js and npm are installed.
+- Run `npm install` in the frontend directory.
+- Follow the project's existing instructions to start the frontend.
+- Check the terminal for error messages.
+
+### 2. Backend API Is Not Connecting
+- Verify that the backend server is running.
+- Check the API URL configured in the frontend.
+- Confirm that the frontend is using the correct backend port.
+- Review the backend terminal for errors.
+
+### 3. Docker Is Not Working
+- Ensure Docker Desktop is installed and running.
+- Check the Docker Compose configuration.
+- Review the output of `docker compose logs` for errors.
+
+### 4. Still Having Problems?
+- Read the error message carefully.
+- Check the project's existing setup instructions.
+- Include the error message and steps to reproduce the issue when requesting help.
 ## 📜 License
 Distributed under the MIT License. See `LICENSE` for more information.
 
