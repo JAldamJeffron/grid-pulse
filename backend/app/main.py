@@ -4,7 +4,14 @@ import os
 
 from app.routers import projects, predictor, chatbot, simulator
 
-app = FastAPI(title="GridPulse API")
+app = FastAPI(
+    title="GridPulse API",
+    version="1.0.0",
+    description="A dynamic project-simulation and predictive web application for POWERGRID infrastructure projects.",
+    docs_url="/docs",
+    redoc_url="/redoc",
+    openapi_url="/openapi.json"
+)
 
 # Setup CORS
 allowed_origins = [
@@ -23,21 +30,52 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Include Routers
-app.include_router(projects.router)
-app.include_router(predictor.router)
-app.include_router(chatbot.router)
-app.include_router(simulator.router)
+# Include Routers with versioning
+app.include_router(projects.router, prefix="/api/v1")
+app.include_router(predictor.router, prefix="/api/v1")
+app.include_router(chatbot.router, prefix="/api/v1")
+app.include_router(simulator.router, prefix="/api/v1")
+
 
 @app.get("/")
 def read_root():
-    return {"message": "Welcome to GridPulse API"}
+    return {
+        "message": "Welcome to GridPulse API",
+        "version": "1.0.0",
+        "docs": "/docs",
+        "health": "/health"
+    }
+
 
 @app.get("/health")
 def health_check():
-    return {"status": "healthy"}
+    return {
+        "status": "healthy",
+        "service": "GridPulse API",
+        "version": "1.0.0"
+    }
+
+
+@app.get("/health/detailed")
+def detailed_health_check():
+    """Detailed health check with system information."""
+    import sys
+    import platform
+    return {
+        "status": "healthy",
+        "service": "GridPulse API",
+        "version": "1.0.0",
+        "python_version": sys.version,
+        "platform": platform.platform(),
+        "endpoints": {
+            "projects": "/api/v1/projects",
+            "predictor": "/api/v1/predictor",
+            "chatbot": "/api/v1/chatbot",
+            "simulator": "/api/v1/simulator"
+        }
+    }
+
 
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("app.main:app", host="127.0.0.1", port=8000, reload=True)
-

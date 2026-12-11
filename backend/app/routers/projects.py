@@ -5,7 +5,7 @@ from app.models.database_models import Project, Layer
 from app.services.delay_engine import calculate_delay_propagation
 from app.services.workload_accelerator import calculate_next_month_target
 
-router = APIRouter(prefix="/projects", tags=["projects"])
+router = APIRouter(tags=["projects"])
 
 @router.get("/")
 def get_all_projects(db: Session = Depends(get_db)):
