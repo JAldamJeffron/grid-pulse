@@ -75,8 +75,8 @@ GridPulse is fully dockerized for an easy, seamless development experience.
 ### Option 1: Run with Docker (Recommended)
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/yourusername/gridpulse.git
-   cd gridpulse
+   git clone https://github.com/JAldamJeffron/grid-pulse.git
+cd grid-pulse
    ```
 2. **Build and start the application:**
    ```bash
