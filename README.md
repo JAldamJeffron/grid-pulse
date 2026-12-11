@@ -1,6 +1,7 @@
 # GridPulse ⚡
 
 > **A dynamic project-simulation and predictive web application for POWERGRID infrastructure projects.**
+
 [![Live Website](https://img.shields.io/badge/Live_Demo-GridPulse-emerald?style=for-the-badge&logo=netlify)](https://gridpulse-webapp.netlify.app)
 
 GridPulse serves as a "Digital Twin" for infrastructure projects. It is a full-stack platform designed to simulate, estimate, and analyze project delays and cost overruns by applying recursive delay logic and autonomous macro-factors (such as weather, financial markets, and global events).
@@ -103,50 +104,9 @@ npm run dev
 ```
 
 ---
-## Troubleshooting Guide
 
-### 1. Frontend Does Not Start
-- Check that Node.js and npm are installed.
-- Run `npm install` in the frontend directory.
-- Follow the project's existing instructions to start the frontend.
-- Check the terminal for error messages.
-
-### 2. Backend API Is Not Connecting
-- Verify that the backend server is running.
-- Check the API URL configured in the frontend.
-- Confirm that the frontend is using the correct backend port.
-- Review the backend terminal for errors.
-
-### 3. Docker Is Not Working
-- Ensure Docker Desktop is installed and running.
-- Check the Docker Compose configuration.
-- Review the output of `docker compose logs` for errors.
-
-### 4. Still Having Problems?
-- Read the error message carefully.
-- Check the project's existing setup instructions.
-- Include the error message and steps to reproduce the issue when requesting help.
 ## 📜 License
 Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
 *Built with ❤️ for Makethon 3.0*
-## Troubleshooting Guide
-
-### Frontend Setup
-- Ensure Node.js and npm are installed.
-- Run `npm install` inside the frontend directory.
-- Check the terminal for startup errors.
-
-### Backend Setup
-- Ensure the backend server is running.
-- Verify the API URL and port configured in the frontend.
-- Review backend logs for error messages.
-
-### Docker Setup
-- Ensure Docker Desktop is running.
-- Check the Docker Compose configuration.
-- Use `docker compose logs` to inspect service errors.
-
-### Reporting Problems
-When requesting help, include the error message, steps to reproduce the issue, and relevant logs.
