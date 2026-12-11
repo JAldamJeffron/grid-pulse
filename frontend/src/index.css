@@ -1,38 +1,173 @@
 @import "tailwindcss";
 
+/* ==========================================
+   GridPulse Design Tokens - Light & Dark
+   ========================================== */
+
 @theme {
+  /* Brand Colors */
   --color-grid-dark: #0f172a;
   --color-grid-blue: #3b82f6;
   --color-grid-green: #10b981;
   --color-grid-red: #ef4444;
+
+  /* MOP Brand Colors (Light Mode) */
   --color-mop-primary: #0047AB;
+  --color-mop-secondary: #0077CC;
   --color-mop-mist: #E1ECF4;
   --color-mop-offwhite: #FDFDFA;
   --color-mop-lightgrey: #F4F7FB;
+  --color-mop-text: #1A2A3A;
+  --color-mop-text-muted: #5A6A7A;
+  --color-mop-border: #D1DDE9;
+  --color-mop-card-bg: #FFFFFF;
+  --color-mop-hover-bg: #EAF2F8;
+
+  /* Semantic Colors (Light Mode) */
+  --color-bg-primary: #FDFDFA;
+  --color-bg-secondary: #F4F7FB;
+  --color-bg-tertiary: #E1ECF4;
+  --color-text-primary: #1A2A3A;
+  --color-text-secondary: #5A6A7A;
+  --color-text-inverse: #FFFFFF;
+  --color-border-primary: #D1DDE9;
+  --color-border-focus: #0047AB;
+  --color-accent-primary: #0047AB;
+  --color-accent-secondary: #10b981;
+  --color-accent-danger: #ef4444;
+  --color-accent-warning: #f59e0b;
+  --color-glass-bg: rgba(255, 255, 255, 0.85);
+  --color-glass-border: rgba(209, 221, 233, 0.6);
 }
 
-@layer base {
-  body {
-    @apply text-mop-primary font-sans antialiased overflow-x-hidden;
-    background-color: #FDFDFA;
-    margin: 0;
-    margin: 0;
+/* Dark Mode Tokens */
+@media (prefers-color-scheme: dark) {
+  @theme {
+    /* MOP Brand Colors (Dark Mode) */
+    --color-mop-primary: #3B8CE3;
+    --color-mop-secondary: #5FA3E8;
+    --color-mop-mist: #1A2A3A;
+    --color-mop-offwhite: #0F172A;
+    --color-mop-lightgrey: #1E2A3A;
+    --color-mop-text: #EAF2F8;
+    --color-mop-text-muted: #A0B8D0;
+    --color-mop-border: #2A3A4A;
+    --color-mop-card-bg: #1E2A3A;
+    --color-mop-hover-bg: #2A3A4A;
+
+    /* Semantic Colors (Dark Mode) */
+    --color-bg-primary: #0F172A;
+    --color-bg-secondary: #1E2A3A;
+    --color-bg-tertiary: #2A3A4A;
+    --color-text-primary: #EAF2F8;
+    --color-text-secondary: #A0B8D0;
+    --color-text-inverse: #0F172A;
+    --color-border-primary: #2A3A4A;
+    --color-border-focus: #3B8CE3;
+    --color-accent-primary: #3B8CE3;
+    --color-accent-secondary: #34D399;
+    --color-accent-danger: #F87171;
+    --color-accent-warning: #FBBF24;
+    --color-glass-bg: rgba(30, 42, 58, 0.85);
+    --color-glass-border: rgba(42, 58, 74, 0.6);
   }
 }
 
+/* Manual dark mode class support (for toggle) */
+.dark {
+  @media (prefers-color-scheme: light) {
+    @theme {
+      --color-mop-primary: #3B8CE3;
+      --color-mop-secondary: #5FA3E8;
+      --color-mop-mist: #1A2A3A;
+      --color-mop-offwhite: #0F172A;
+      --color-mop-lightgrey: #1E2A3A;
+      --color-mop-text: #EAF2F8;
+      --color-mop-text-muted: #A0B8D0;
+      --color-mop-border: #2A3A4A;
+      --color-mop-card-bg: #1E2A3A;
+      --color-mop-hover-bg: #2A3A4A;
+
+      --color-bg-primary: #0F172A;
+      --color-bg-secondary: #1E2A3A;
+      --color-bg-tertiary: #2A3A4A;
+      --color-text-primary: #EAF2F8;
+      --color-text-secondary: #A0B8D0;
+      --color-text-inverse: #0F172A;
+      --color-border-primary: #2A3A4A;
+      --color-border-focus: #3B8CE3;
+      --color-accent-primary: #3B8CE3;
+      --color-accent-secondary: #34D399;
+      --color-accent-danger: #F87171;
+      --color-accent-warning: #FBBF24;
+      --color-glass-bg: rgba(30, 42, 58, 0.85);
+      --color-glass-border: rgba(42, 58, 74, 0.6);
+    }
+  }
+}
+
+/* ==========================================
+   Base Styles
+   ========================================== */
+
+@layer base {
+  * {
+    @apply border-mop-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply text-mop-text font-sans antialiased overflow-x-hidden;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    margin: 0;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-mop-primary ring-offset-2 ring-offset-mop-offwhite dark:ring-offset-mop-offwhite;
+  }
+
+  /* Selection styles */
+  ::selection {
+    @apply bg-mop-primary/30 text-mop-text;
+  }
+}
+
+/* ==========================================
+   Utility Classes
+   ========================================== */
+
 @layer utilities {
+  /* Glassmorphism Panels */
   .glass-panel {
-    @apply bg-white border border-slate-200 shadow-sm rounded-xl;
+    @apply bg-white/80 dark:bg-mop-card-bg/80 border border-mop-border/60 shadow-sm rounded-xl;
+    background-color: var(--color-glass-bg);
+    border-color: var(--color-glass-border);
   }
 
   .glass-panel-hover {
     @apply hover:border-mop-mist transition-all duration-300 hover:shadow-md;
   }
 
+  .glass-panel-strong {
+    @apply bg-white/90 dark:bg-mop-card-bg/90 border border-mop-border/80 shadow-lg rounded-xl;
+  }
+
+  /* Text utilities */
   .text-gradient {
     @apply text-mop-primary;
   }
 
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Buttons */
   .primary-button {
     @apply relative overflow-hidden bg-mop-primary text-white font-bold py-3 px-6 rounded-lg hover:shadow-md transition-all duration-300 shadow-sm;
   }
@@ -40,13 +175,148 @@
   .primary-button:hover {
     @apply shadow-md;
   }
+
+  .secondary-button {
+    @apply relative bg-mop-mist text-mop-primary font-semibold py-2.5 px-5 rounded-lg hover:bg-mop-hover-bg transition-all duration-300 border border-mop-border;
+  }
+
+  .ghost-button {
+    @apply text-mop-primary font-medium py-2 px-4 rounded-lg hover:bg-mop-hover-bg transition-all duration-300;
+  }
+
+  .danger-button {
+    @apply relative overflow-hidden bg-red-600 text-white font-bold py-3 px-6 rounded-lg hover:shadow-md transition-all duration-300 shadow-sm;
+  }
+
+  /* Form elements */
+  .input-field {
+    @apply w-full px-4 py-3 bg-white dark:bg-mop-card-bg border border-mop-border rounded-lg
+           text-mop-text placeholder-mop-text-muted
+           focus:border-mop-primary focus:ring-2 focus:ring-mop-primary/20
+           transition-all duration-200;
+  }
+
+  .label-text {
+    @apply block text-sm font-medium text-mop-text mb-1.5;
+  }
+
+  /* Card components */
+  .metric-card {
+    @apply glass-panel p-6 transition-all duration-300;
+  }
+
+  .metric-card:hover {
+    @apply glass-panel-hover;
+  }
+
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Scrollbar styling */
+  .custom-scrollbar::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-mop-border rounded-full hover:bg-mop-text-muted;
+  }
+
+  /* Chart container */
+  .chart-container {
+    @apply w-full h-full min-h-[300px];
+  }
 }
 
-/* Custom Recharts Tooltip Styling */
-.recharts-tooltip-wrapper {
-  outline: none !important;
+/* ==========================================
+   Component Specific Styles
+   ========================================== */
+
+@layer components {
+  /* Recharts Tooltip */
+  .custom-recharts-tooltip {
+    @apply glass-panel-strong p-3 text-sm font-medium z-50 text-mop-text border-mop-border;
+  }
+
+  .recharts-tooltip-wrapper {
+    outline: none !important;
+  }
+
+  /* Leaflet Map Overrides */
+  .leaflet-container {
+    @apply rounded-xl overflow-hidden;
+  }
+
+  .leaflet-popup-content-wrapper {
+    @apply glass-panel-strong rounded-lg shadow-xl;
+  }
+
+  .leaflet-popup-tip {
+    @apply bg-white dark:bg-mop-card-bg;
+  }
+
+  /* Loading states */
+  .skeleton-loader {
+    @apply animate-pulse bg-mop-border rounded;
+  }
+
+  .skeleton-text {
+    @apply h-4 w-full skeleton-loader mb-2;
+  }
+
+  .skeleton-title {
+    @apply h-6 w-3/4 skeleton-loader mb-4;
+  }
+
+  .skeleton-card {
+    @apply glass-panel p-6 space-y-4 skeleton-loader;
+  }
 }
 
-.custom-recharts-tooltip {
-  @apply bg-white border border-mop-primary/20 shadow-xl rounded-lg p-3 text-sm font-medium z-50 text-mop-primary;
+/* ==========================================
+   Print Styles
+   ========================================== */
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    @apply bg-white text-black;
+  }
+
+  .glass-panel,
+  .glass-panel-strong {
+    @apply bg-white border border-gray-300 shadow-none;
+  }
 }
