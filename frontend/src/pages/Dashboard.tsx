@@ -14,6 +14,26 @@ export const Dashboard = () => {
     const { t, i18n } = useTranslation();
     const [activeFilter, setActiveFilter] = useState('All');
     const [searchTerm, setSearchTerm] = useState('');
+    const [favoriteProjects, setFavoriteProjects] = useState<string[]>(() => {
+    try {
+        return JSON.parse(localStorage.getItem('gridpulse-favorites') || '[]');
+    } catch {
+        return [];
+    }
+});
+
+const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+
+const toggleFavorite = (projectName: string) => {
+    setFavoriteProjects(previous => {
+        const updated = previous.includes(projectName)
+            ? previous.filter(name => name !== projectName)
+            : [...previous, projectName];
+
+        localStorage.setItem('gridpulse-favorites', JSON.stringify(updated));
+        return updated;
+    });
+};
 
     const changeLanguage = (lng: string) => {
         i18n.changeLanguage(lng);
@@ -32,6 +52,9 @@ export const Dashboard = () => {
                 p.location.toLowerCase().includes(lowerFilter)
             );
         }
+        if (showFavoritesOnly) {
+    result = result.filter(p => favoriteProjects.includes(p.projectName));
+}
         return result;
     }, [activeFilter, searchTerm]);
 
