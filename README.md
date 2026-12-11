@@ -41,7 +41,8 @@ Silent background engine that watches external macro-factors to automatically in
 
 **Backend & Data:**
 * FastAPI (Python) - Fast, asynchronous Delay Engine
-* SQLite - Lightweight and responsive persistent storage (`gridpulse.db`)
+* PostgreSQL 15 - Relational database for persistent project data
+* Redis 7 - In-memory data store for supporting backend operations
 
 **Infrastructure & Deployment:**
 * Docker & Docker Compose (Full-stack containerization)
